@@ -35,3 +35,32 @@ app.get("/delete",async (req, res)=>{
 
 
 app.listen(3000);
+
+//bcrypt concepts
+
+
+const express=require("express")
+const app=express();
+const bcrypt=require('bcrypt')
+
+app.get("/",function(req,res){
+    // bcrypt.genSalt(10,function(err,salt){
+    //     bcrypt.hash("shivnai",salt,function(err,hash){
+    //          res.send(hash);
+    //     });
+    // });
+    bcrypt.compare("shivnai", "$2b$10$FqX8npb5PIasoEc8T.I91eDdttmRKHDkEPd5d59JiP6YPm0VaXKOq" , function(err, result) {
+        res.send(result)
+    // result == true
+});
+   
+});
+
+
+
+
+
+
+
+
+app.listen(3000)
